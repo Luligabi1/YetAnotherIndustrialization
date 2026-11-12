@@ -13,11 +13,11 @@ import net.neoforged.neoforge.data.event.GatherDataEvent
 class BlockTagProvider(event: GatherDataEvent): BlockTagsProvider(event.generator.packOutput, event.lookupProvider, YAI.ID, event.existingFileHelper) {
 
     override fun addTags(provider: HolderLookup.Provider) {
-        for (block in YAIBlocks.values().sortedBy { it.identifier().id() }) {
-            for (tag in block.tags()) {
-                tag(tag).add(block.get())
+        YAIBlocks.values()
+            .sortedBy { it.identifier().id() }
+            .forEach { block ->
+                block.tags().forEach { tag(it).add(block.get()) }
             }
-        }
 
         tag(YAITags.GRASS_SOILS)
             .addTag(BlockTags.DIRT)

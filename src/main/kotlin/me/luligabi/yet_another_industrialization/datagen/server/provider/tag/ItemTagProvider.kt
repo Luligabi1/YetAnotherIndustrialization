@@ -20,6 +20,12 @@ import java.util.concurrent.CompletableFuture
 class ItemTagProvider(event: GatherDataEvent): ItemTagsProvider(event.generator.packOutput, event.lookupProvider, CompletableFuture.completedFuture(TagLookup.empty()), YAI.ID, event.existingFileHelper) {
 
     override fun addTags(lookupProvider: HolderLookup.Provider) {
+        YAIItems.values()
+            .sortedBy { it.identifier().id() }
+            .forEach { item ->
+                item.tags().forEach { tag(it).add(item.asItem()) }
+            }
+
         tag(Tags.Items.HIDDEN_FROM_RECIPE_VIEWERS)
             .add(YAIItems.ENERGY_ZAP.get())
 
