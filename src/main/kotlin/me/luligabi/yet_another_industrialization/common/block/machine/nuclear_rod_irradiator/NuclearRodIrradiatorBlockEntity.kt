@@ -19,7 +19,6 @@ import aztech.modern_industrialization.nuclear.NuclearFuel
 import aztech.modern_industrialization.thirdparty.fabrictransfer.api.item.ItemVariant
 import aztech.modern_industrialization.thirdparty.fabrictransfer.api.transaction.Transaction
 import aztech.modern_industrialization.util.Simulation
-import aztech.modern_industrialization.util.TextHelper
 import aztech.modern_industrialization.util.Tickable
 import me.luligabi.yet_another_industrialization.common.YAI
 import me.luligabi.yet_another_industrialization.common.block.machine.YAIMultiblockHelper
@@ -32,15 +31,12 @@ import net.minecraft.world.InteractionHand
 import net.minecraft.world.ItemInteractionResult
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
-import net.swedz.tesseract.neoforge.compat.mi.guicomponent.modularmultiblock.ModularMultiblockGui
-import net.swedz.tesseract.neoforge.compat.mi.guicomponent.modularmultiblock.ModularMultiblockGuiLine.RED
-import net.swedz.tesseract.neoforge.compat.mi.guicomponent.modularmultiblock.ModularMultiblockGuiLine.WHITE
 import java.util.concurrent.ThreadLocalRandom
 import kotlin.jvm.optionals.getOrNull
 
 class NuclearRodIrradiatorBlockEntity(bep: BEP): MultiblockMachineBlockEntity(
     bep,
-    MachineGuiParameters.Builder(YAI.id(ID), false).backgroundHeight(156).build(),
+    MachineGuiParameters.Builder(YAI.id(ID), false).backgroundHeight(176).build(),
     OrientationComponent.Params(false, false, false)
 ), Tickable, MultiblockInventoryComponentHolder, EnergyListComponentHolder {
 
@@ -118,6 +114,8 @@ class NuclearRodIrradiatorBlockEntity(bep: BEP): MultiblockMachineBlockEntity(
             .addLayer(2, 4)
             .build()
 
+        private const val GRID_SIZE = 3
+
         private val DEFAULT_NEUTRON_SOURCE = IrradiatorNeutronSource(
             2048,
             4096L,
@@ -136,6 +134,7 @@ class NuclearRodIrradiatorBlockEntity(bep: BEP): MultiblockMachineBlockEntity(
 
     private val energyInputs = mutableListOf<EnergyComponent>()
     private val nuclearHatches = mutableListOf<NuclearHatch>()
+    private var hatchGrid = Array(GRID_SIZE) { arrayOfNulls<NuclearHatch>(GRID_SIZE) }
 
     private var neutronSource: IrradiatorNeutronSource? = null
     private var forceSourceRefresh = false
@@ -148,22 +147,7 @@ class NuclearRodIrradiatorBlockEntity(bep: BEP): MultiblockMachineBlockEntity(
                 .withRedstoneControl(redstoneControl)
         )
 
-        registerGuiComponent(
-            ModularMultiblockGui(
-                40,
-                { content ->
-                    content!!.add(statusComponent(), if (isShapeValid) WHITE else RED)
-                    neutronSource?.let {
-                        val irradiation = TextHelper.getAmount(it.irradiation.toDouble())
-                        content.add(
-                            YAI.TEXT.irradiatorNeutronSourceIrradiation(irradiation.digit, irradiation.unit),
-                        )
-                        content.add(YAI.TEXT.irradiatorNeutronSourceType(it.type.component))
-                    }
-                },
-                { emptyList() }
-            )
-        )
+        registerGuiComponent(NuclearHatchGridGui(::hatchGridData))
     }
 
     override fun tick() {
@@ -198,12 +182,46 @@ class NuclearRodIrradiatorBlockEntity(bep: BEP): MultiblockMachineBlockEntity(
         inventory.rebuild(shapeMatcher)
         energyInputs.clear()
         nuclearHatches.clear()
+        hatchGrid = Array(GRID_SIZE) { arrayOfNulls(GRID_SIZE) }
         for (hatch in shapeMatcher.matchedHatches) {
             hatch.appendEnergyInputs(energyInputs)
             if (hatch is NuclearHatch) {
                 nuclearHatches.add(hatch)
+
+                val x0 = hatch.blockPos.x - blockPos.x
+                val z0 = hatch.blockPos.z - blockPos.z
+                val (x, y) = when (orientation.facingDirection) {
+                    Direction.NORTH -> (2 + x0) to z0
+                    Direction.SOUTH -> (2 - x0) to -z0
+                    Direction.EAST -> (2 + z0) to -x0
+                    else -> (2 - z0) to x0
+                }
+                hatchGrid.getOrNull(x - 1)?.let { if (y - 1 in it.indices) it[y - 1] = hatch }
             }
         }
+    }
+
+    private fun hatchGridData(): NuclearHatchGridGui.Data {
+        if (!shapeValid.shapeValid) return NuclearHatchGridGui.Data.EMPTY
+
+        val cells = ArrayList<NuclearHatchGridGui.Cell>(GRID_SIZE * GRID_SIZE)
+        for (i in 0 until GRID_SIZE) {
+            for (j in 0 until GRID_SIZE) {
+                if (i == GRID_SIZE / 2 && j == GRID_SIZE / 2) {
+                    val input = inventory.itemInputs.firstOrNull()
+                    if (input == null) {
+                        cells.add(NuclearHatchGridGui.Cell(false, ItemVariant.blank(), 0L, true))
+                    } else {
+                        cells.add(NuclearHatchGridGui.Cell(true, input.variant, input.amount, true))
+                    }
+                    continue
+                }
+                val hatch = hatchGrid[GRID_SIZE - 1 - i][GRID_SIZE - 1 - j]
+                val variant = hatch?.variant as? ItemVariant ?: ItemVariant.blank()
+                cells.add(NuclearHatchGridGui.Cell(hatch != null, variant, hatch?.variantAmount ?: 0L, false))
+            }
+        }
+        return NuclearHatchGridGui.Data(true, GRID_SIZE, GRID_SIZE, cells)
     }
 
     override fun useItemOn(player: Player, hand: InteractionHand, face: Direction): ItemInteractionResult {

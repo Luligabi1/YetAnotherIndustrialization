@@ -14,8 +14,6 @@ class DamageTypeTagProvider(
 ): DamageTypeTagsProvider(event.generator.packOutput, lookupProvider, YAI.ID, event.existingFileHelper) {
 
     override fun addTags(lookupProvider: HolderLookup.Provider) {
-        this.tag(DamageTypeTags.BYPASSES_INVULNERABILITY)
-            .add(YAIDamageTypes.DEMON_CORE)
         this.tag(DamageTypeTags.BYPASSES_ARMOR)
             .add(YAIDamageTypes.DEMON_CORE)
         this.tag(DamageTypeTags.BYPASSES_EFFECTS)
