@@ -22,6 +22,8 @@ object YAITags {
 
     val LIFESPAN_DURABILITY_TOOLTIP = yaiItemTag("lifespan_durability_tooltip", "Lifespan Durability Tooltip")
 
+    val DEMON_CORE_FIDDLERS = yaiItemTag("demon_core_fiddlers", "Demon Core Fiddlers")
+
     /** Block */
     val GRASS_SOILS = yaiBlockTag("grass_soils", "Grass Soils")
     val NETHERRACK_SOILS = yaiBlockTag("netherrack_soils", "Netherrack Soils")

@@ -19,6 +19,8 @@ object YAIPackets {
 
         create("toggle_industrialists_goggles", ToggleIndustrialistsGogglesPacket::class.java, ToggleIndustrialistsGogglesPacket.STREAM_CODEC)
 
+        create("screen_flash", ScreenFlashPacket::class.java, ScreenFlashPacket.STREAM_CODEC)
+
         REGISTRY.registerAll(event)
     }
 

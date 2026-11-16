@@ -18,6 +18,8 @@ object YAISounds {
 
     val MACHINE_REMOVER_REMOVE = createVariableRangeEvent("machine_remover_remove")
 
+    val DEMON_CORE_SIZZLE = createVariableRangeEvent("demon_core_sizzle")
+
     val STORAGE_SLOT_LOCKER_LOCK = createVariableRangeEvent("storage_slot_locker_lock")
 
     private fun createVariableRangeEvent(id: String): Supplier<SoundEvent> {

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/heavy_core",
+  "textures": {
+    "all": "yet_another_industrialization:block/demon_core",
+    "particle": "yet_another_industrialization:block/demon_core"
+  }
+}

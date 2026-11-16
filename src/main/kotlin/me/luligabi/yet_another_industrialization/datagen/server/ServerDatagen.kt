@@ -8,6 +8,7 @@ import me.luligabi.yet_another_industrialization.datagen.server.provider.YAILoot
 import me.luligabi.yet_another_industrialization.datagen.server.provider.recipe.RecipeProvider
 import me.luligabi.yet_another_industrialization.datagen.server.provider.tag.BiomeTagProvider
 import me.luligabi.yet_another_industrialization.datagen.server.provider.tag.BlockTagProvider
+import me.luligabi.yet_another_industrialization.datagen.server.provider.tag.DamageTypeTagProvider
 import me.luligabi.yet_another_industrialization.datagen.server.provider.tag.ItemTagProvider
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.loot.LootTableProvider
@@ -22,11 +23,13 @@ object ServerDatagen: DatagenEntrypoint {
         event.add(::DataMapProvider)
         event.add(::ArboreousGreenhouseSaplingExtractor)
 
-        event.add(::DatapackProvider)
+        val datapackProvider = DatapackProvider(event)
+        event.add { datapackProvider }
         event.add(::RecipeProvider)
         event.add(::BlockTagProvider)
         event.add(::ItemTagProvider)
         event.add(::BiomeTagProvider)
+        event.add { DamageTypeTagProvider(it, datapackProvider.registryProvider) }
         event.addLootTable(::YAILootTableProvider)
     }
 

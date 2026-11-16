@@ -4,6 +4,7 @@ import me.luligabi.yet_another_industrialization.common.YAI
 import me.luligabi.yet_another_industrialization.common.misc.YAIDamageTypes
 import net.minecraft.core.RegistrySetBuilder
 import net.minecraft.core.registries.Registries
+import net.minecraft.resources.ResourceKey
 import net.minecraft.world.damagesource.DamageEffects
 import net.minecraft.world.damagesource.DamageScaling
 import net.minecraft.world.damagesource.DamageType
@@ -23,8 +24,18 @@ class DatapackProvider(event: GatherDataEvent) : DatapackBuiltinEntriesProvider(
                 bootstrap.register(
                     YAIDamageTypes.PULSE_DETONATION_GENERATOR,
                     DamageType(
-                        YAIDamageTypes.PULSE_DETONATION_GENERATOR.location()
-                            .let { "${it.namespace}.${it.path}" },
+                        YAIDamageTypes.PULSE_DETONATION_GENERATOR.msgId(),
+                        DamageScaling.NEVER,
+                        0.1f,
+                        DamageEffects.HURT,
+                        DeathMessageType.DEFAULT
+                    )
+                )
+
+                bootstrap.register(
+                    YAIDamageTypes.DEMON_CORE,
+                    DamageType(
+                        YAIDamageTypes.DEMON_CORE.msgId(),
                         DamageScaling.NEVER,
                         0.1f,
                         DamageEffects.HURT,
@@ -32,5 +43,10 @@ class DatapackProvider(event: GatherDataEvent) : DatapackBuiltinEntriesProvider(
                     )
                 )
             }
+
+        private fun ResourceKey<DamageType>.msgId(): String {
+            return this.location().let { "${it.namespace}.${it.path}" }
+        }
     }
+
 }

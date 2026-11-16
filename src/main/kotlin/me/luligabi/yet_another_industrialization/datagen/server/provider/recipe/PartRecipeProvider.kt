@@ -115,8 +115,8 @@ object PartRecipeProvider : YAIRecipeProvider {
         )
 
         shaped(
-            YAIItems.DEMON_CORE.identifier().location.path,
-            YAIItems.DEMON_CORE, 1,
+            YAIBlocks.DEMON_CORE.identifier().location.path,
+            YAIBlocks.DEMON_CORE.get(), 1,
             { it
                 .define('L', YAIMaterials.BERYLLIUM.get(MIMaterialParts.LARGE_PLATE).asItem())
                 .define('P', MIMaterials.PLUTONIUM.get(MaterialParts.BLOCK).asItem())

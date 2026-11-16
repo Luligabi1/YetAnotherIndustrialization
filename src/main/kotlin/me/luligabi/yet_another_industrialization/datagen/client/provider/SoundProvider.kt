@@ -18,6 +18,9 @@ class SoundProvider(event: GatherDataEvent): SoundDefinitionsProvider(event.gene
         addWithSubtitle(YAISounds.MACHINE_REMOVER_REMOVE.get(), "Machine Remover activates")
             .with(sound(YAI.id("machine_remover_remove")))
 
+        addWithSubtitle(YAISounds.DEMON_CORE_SIZZLE.get(), "Demon Core sizzles")
+            .with(sound(YAI.id("demon_core_sizzle")).volume(1.5f))
+
         addWithSubtitle(YAISounds.STORAGE_SLOT_LOCKER_LOCK.get(), "Storage Slot Locker activates")
             .with(sound(ResourceLocation.withDefaultNamespace("block/iron_trapdoor/close1")).volume(0.9f))
             .with(sound(ResourceLocation.withDefaultNamespace("block/iron_trapdoor/close2")).volume(0.9f))

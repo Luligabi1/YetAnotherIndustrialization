@@ -1,7 +1,9 @@
 package me.luligabi.yet_another_industrialization.datagen.server.provider.tag
 
 import aztech.modern_industrialization.MIItem
+import aztech.modern_industrialization.MITags
 import me.luligabi.yet_another_industrialization.common.YAI
+import me.luligabi.yet_another_industrialization.common.block.YAIBlocks
 import me.luligabi.yet_another_industrialization.common.item.YAIItems
 import me.luligabi.yet_another_industrialization.common.misc.YAITags
 import net.minecraft.core.HolderLookup
@@ -60,7 +62,11 @@ class ItemTagProvider(event: GatherDataEvent): ItemTagsProvider(event.generator.
             .add(MIMaterials.HE_MOX.get(MIMaterialParts.FUEL_ROD_QUAD).asItem())
 
         tag(YAITags.LIFESPAN_DURABILITY_TOOLTIP)
-            .add(YAIItems.DEMON_CORE.get())
+            .add(YAIBlocks.DEMON_CORE.get().asItem())
+
+        tag(YAITags.DEMON_CORE_FIDDLERS)
+            .addTag(MITags.WRENCHES)
+            .add(YAIItems.MACHINE_REMOVER.get().asItem())
 
         curiosTag("head")
             .add(YAIItems.INDUSTRIALISTS_GOGGLES.get())
