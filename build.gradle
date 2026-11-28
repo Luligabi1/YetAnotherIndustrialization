@@ -289,7 +289,7 @@ publishMods {
     discord {
         webhookUrl = providers.environmentVariable("CAFETERIA_MOD_RELEASE_WEBHOOK")
         username = "${rootProject.mod_name}"
-        avatarUrl = "https://cdn.modrinth.com/data/jXqDKaST/c0bd6980760c14410cc9a517ec5176d230f817d1_96.webp"
+        avatarUrl = "https://cdn.modrinth.com/data/jXqDKaST/9ffc60f5d95416f2d4e71de5431881c3d246708b.png"
 
         content = changelog.map { "# " + (rootProject.mod_name as String) + " " + (project.mod_version as String) + " has been released \n" + it}
     }
