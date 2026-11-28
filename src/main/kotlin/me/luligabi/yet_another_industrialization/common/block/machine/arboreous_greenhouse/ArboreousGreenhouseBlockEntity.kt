@@ -32,6 +32,8 @@ import net.minecraft.core.registries.Registries
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.crafting.Ingredient
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
@@ -39,6 +41,7 @@ import net.minecraft.world.level.block.LanternBlock
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
 import java.util.*
+import kotlin.streams.asStream
 
 class ArboreousGreenhouseBlockEntity(bep: BEP) : AbstractElectricCraftingMultiblockBlockEntity(
     bep,
@@ -312,9 +315,16 @@ class ArboreousGreenhouseBlockEntity(bep: BEP) : AbstractElectricCraftingMultibl
 
         override fun getPreviewState() = tier.blockState ?: tier.validSoils.firstOrNull()?.defaultBlockState()
 
-        override fun newBlockEntity(registries: RegistryAccess, level: Level?, pos: BlockPos, state: BlockState): BlockEntity? {
-            return null
+        override fun getItemPreviewState(registries: RegistryAccess): Ingredient {
+            return Ingredient.of(
+                tier.validSoils
+                    .asSequence()
+                    .map(::ItemStack)
+                    .filterNot(ItemStack::isEmpty)
+                    .asStream()
+            )
         }
+
     }
 
 }
