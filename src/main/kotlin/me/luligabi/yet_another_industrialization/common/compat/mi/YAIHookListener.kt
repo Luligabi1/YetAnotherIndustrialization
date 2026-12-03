@@ -40,6 +40,7 @@ class YAIHookListener: MIHookListener {
         hook.register(FlightPylonTierCategory())
         hook.register(LargeStorageUnitTierCategory())
         hook.register(NumismaticCurrenciesCategory())
+        hook.register(ItemChargerCategory())
     }
 
     override fun tooltips() {

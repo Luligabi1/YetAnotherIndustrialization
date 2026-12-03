@@ -6,7 +6,7 @@ plugins {
     id 'maven-publish'
     id 'net.neoforged.moddev' version '2.0.140'
     id "org.jetbrains.kotlin.jvm" version ("2.0.21")
-    id "me.modmuss50.mod-publish-plugin" version "0.8.4"
+    id "me.modmuss50.mod-publish-plugin" version "2.1.1"
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -181,6 +181,9 @@ dependencies {
             break
     }
 
+    implementation("curse.maven:jade-324717:${project.jade_version}")
+    compileOnly("curse.maven:jade-324717:${project.jade_version}")
+
     implementation "org.appliedenergistics:guideme:${project.guideme_version}"
     runtimeOnly compileOnly("curse.maven:jade-324717:${project.jade_version}")
     runtimeOnly compileOnly("org.appliedenergistics:appliedenergistics2:${project.ae2_version}")
@@ -244,7 +247,7 @@ idea {
 }
 
 ext.getChangeLog = { ->
-    return "- Added the Flight Pylon"
+    return ""
 }
 
 publishMods {
@@ -260,6 +263,8 @@ publishMods {
         projectId = "1358516"
         projectSlug = "yet-another-industrialization"
         minecraftVersions.add("${project.minecraft_version}")
+        client = true
+        server = true
 
         requires("modern-industrialization")
         requires("tesseract-api-neoforge")
@@ -274,6 +279,7 @@ publishMods {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         projectId = "jXqDKaST"
         minecraftVersions.add("${project.minecraft_version}")
+        environment = CLIENT_AND_SERVER
 
         requires("modern-industrialization")
         requires("tesseract-api")
@@ -287,7 +293,7 @@ publishMods {
     discord {
         webhookUrl = providers.environmentVariable("CAFETERIA_MOD_RELEASE_WEBHOOK")
         username = "${rootProject.mod_name}"
-        avatarUrl = "https://cdn.modrinth.com/data/jXqDKaST/c0bd6980760c14410cc9a517ec5176d230f817d1_96.webp"
+        avatarUrl = "https://cdn.modrinth.com/data/jXqDKaST/9ffc60f5d95416f2d4e71de5431881c3d246708b.png"
 
         content = changelog.map { "# " + (rootProject.mod_name as String) + " " + (project.mod_version as String) + " has been released \n" + it}
     }

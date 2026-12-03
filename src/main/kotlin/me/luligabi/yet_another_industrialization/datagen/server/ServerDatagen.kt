@@ -3,10 +3,12 @@ package me.luligabi.yet_another_industrialization.datagen.server
 import me.luligabi.yet_another_industrialization.datagen.DatagenEntrypoint
 import me.luligabi.yet_another_industrialization.datagen.server.provider.ArboreousGreenhouseSaplingExtractor
 import me.luligabi.yet_another_industrialization.datagen.server.provider.DataMapProvider
+import me.luligabi.yet_another_industrialization.datagen.server.provider.DatapackProvider
 import me.luligabi.yet_another_industrialization.datagen.server.provider.YAILootTableProvider
 import me.luligabi.yet_another_industrialization.datagen.server.provider.recipe.RecipeProvider
 import me.luligabi.yet_another_industrialization.datagen.server.provider.tag.BiomeTagProvider
 import me.luligabi.yet_another_industrialization.datagen.server.provider.tag.BlockTagProvider
+import me.luligabi.yet_another_industrialization.datagen.server.provider.tag.DamageTypeTagProvider
 import me.luligabi.yet_another_industrialization.datagen.server.provider.tag.ItemTagProvider
 import net.minecraft.core.HolderLookup
 import net.minecraft.data.loot.LootTableProvider
@@ -21,10 +23,13 @@ object ServerDatagen: DatagenEntrypoint {
         event.add(::DataMapProvider)
         event.add(::ArboreousGreenhouseSaplingExtractor)
 
+        val datapackProvider = DatapackProvider(event)
+        event.add { datapackProvider }
         event.add(::RecipeProvider)
         event.add(::BlockTagProvider)
         event.add(::ItemTagProvider)
         event.add(::BiomeTagProvider)
+        event.add { DamageTypeTagProvider(it, datapackProvider.registryProvider) }
         event.addLootTable(::YAILootTableProvider)
     }
 

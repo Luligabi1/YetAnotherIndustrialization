@@ -1,4 +1,13 @@
 {
+  "demon_core_sizzle": {
+    "sounds": [
+      {
+        "name": "yet_another_industrialization:demon_core_sizzle",
+        "volume": 1.5
+      }
+    ],
+    "subtitle": "yet_another_industrialization.subtitle.demon_core_sizzle"
+  },
   "machine_remover_remove": {
     "sounds": [
       "yet_another_industrialization:machine_remover_remove"

@@ -7,7 +7,6 @@ import aztech.modern_industrialization.materials.part.MIParts
 import com.google.gson.JsonParser
 import me.luligabi.yet_another_industrialization.common.YAI
 import me.luligabi.yet_another_industrialization.common.block.YAIBlocks
-import me.luligabi.yet_another_industrialization.common.item.YAIItems
 import me.luligabi.yet_another_industrialization.common.misc.YAIFluids
 import me.luligabi.yet_another_industrialization.common.misc.YAITags
 import me.luligabi.yet_another_industrialization.common.misc.datamap.*
@@ -45,7 +44,7 @@ class DataMapProvider(event: GatherDataEvent): DataMapProvider(event.generator.p
                 0.15f,
                 10*20
             ),
-            YAIItems.DEMON_CORE.identifier().location to IrradiatorNeutronSource(
+            YAIBlocks.DEMON_CORE.identifier().location to IrradiatorNeutronSource(
                 4096,
                 40L,
                 null,

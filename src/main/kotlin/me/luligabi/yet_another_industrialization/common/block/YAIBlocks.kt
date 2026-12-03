@@ -1,15 +1,21 @@
 package me.luligabi.yet_another_industrialization.common.block
 
+import aztech.modern_industrialization.util.TagHelper
 import com.google.common.collect.Sets
 import me.luligabi.yet_another_industrialization.common.YAI
+import me.luligabi.yet_another_industrialization.common.block.misc.DemonCoreBlock
 import me.luligabi.yet_another_industrialization.common.item.YAIItems
+import me.luligabi.yet_another_industrialization.common.item.misc.DemonCoreItem
 import me.luligabi.yet_another_industrialization.common.misc.YAICreativeTab
+import me.luligabi.yet_another_industrialization.datagen.client.provider.model.YAIModelBuilders
 import net.minecraft.core.registries.Registries
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockBehaviour
+import net.minecraft.world.level.material.MapColor
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.neoforge.registries.DeferredRegister
 import net.swedz.tesseract.neoforge.registry.SortOrder
@@ -19,7 +25,6 @@ import net.swedz.tesseract.neoforge.registry.holder.BlockHolder
 import net.swedz.tesseract.neoforge.registry.holder.BlockWithItemHolder
 
 object YAIBlocks {
-
 
     object Registry {
         val BLOCKS: DeferredRegister.Blocks = DeferredRegister.createBlocks(YAI.ID)
@@ -51,8 +56,21 @@ object YAIBlocks {
         ::Block, ::BlockItem,
         YAICreativeTab.Order.PARTS
     )
-        .withLootTable(CommonLootTableBuilders::self)
         .withModel(CommonModelBuilders::blockCubeAll)
+        .withLootTable(CommonLootTableBuilders::self)
+        .withProperties({ it.mapColor(MapColor.METAL).destroyTime(2f).explosionResistance(6f).requiresCorrectToolForDrops() })
+        .register()
+
+    val DEMON_CORE = create(
+        DemonCoreBlock.ID, DemonCoreBlock.NAME,
+        ::DemonCoreBlock,
+        ::DemonCoreItem,
+        YAICreativeTab.Order.MINOR_ITEMS
+    )
+        .item({ it.withModelBuilder(CommonModelBuilders::generated) })
+        .withModel(YAIModelBuilders::heavyCore)
+        .withLootTable(CommonLootTableBuilders::self)
+        .withProperties({ it.mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.METAL).strength(2f, 6f).requiresCorrectToolForDrops() })
         .register()
 
     val SINGULARITY_BLOCK = create(
@@ -60,11 +78,15 @@ object YAIBlocks {
         ::Block, ::BlockItem,
         YAICreativeTab.Order.PARTS
     )
-        .withLootTable(CommonLootTableBuilders::self)
         .withModel(CommonModelBuilders::blockCubeAll)
+        .withLootTable(CommonLootTableBuilders::self)
         .register()
 
-    fun <B: Block, I: BlockItem> create(id: String, englishName: String, blockCreator: (BlockBehaviour.Properties) -> B, itemCreator: (Block, Item.Properties) -> I, sortOrder: SortOrder): BlockWithItemHolder<B, I> {
+    private fun <B: Block, I: BlockItem> create(id: String,
+                                        englishName: String,
+                                        blockCreator: (BlockBehaviour.Properties) -> B,
+                                        itemCreator: (Block, Item.Properties) -> I,
+                                        sortOrder: SortOrder): BlockWithItemHolder<B, I> {
 
         val holder = BlockWithItemHolder(
             YAI.id(id), englishName,
@@ -73,16 +95,11 @@ object YAIBlocks {
         )
 
         holder.item().sorted(sortOrder)
+        holder.tag(TagHelper.getMiningLevelTag(1))
+
         Registry.include(holder)
         YAIItems.Registry.include(holder.item())
         return holder
     }
 
-    private fun <T : Block> itemless(
-        id: String, englishName: String, blockCreator: (BlockBehaviour.Properties) -> T): BlockHolder<T> {
-        val holder = BlockHolder(YAI.id(id), englishName, Registry.BLOCKS, blockCreator)
-        Registry.include(holder)
-        return holder
-    }
-    
 }

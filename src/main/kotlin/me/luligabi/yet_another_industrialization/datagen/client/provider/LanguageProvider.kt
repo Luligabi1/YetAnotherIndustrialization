@@ -1,6 +1,8 @@
 package me.luligabi.yet_another_industrialization.datagen.client.provider
 
 import me.luligabi.yet_another_industrialization.common.YAI
+import me.luligabi.yet_another_industrialization.common.block.machine.generator.multiblock.pdg.PulseDetonationGeneratorBlockEntity
+import me.luligabi.yet_another_industrialization.common.block.misc.DemonCoreBlock
 import me.luligabi.yet_another_industrialization.common.item.YAIItems
 import me.luligabi.yet_another_industrialization.common.misc.YAIFluids
 import me.luligabi.yet_another_industrialization.common.misc.YAITags
@@ -29,12 +31,20 @@ class LanguageProvider(event: GatherDataEvent): LanguageProvider(event.generator
         }
 
         add(YAIEffects.CREATIVE_FLIGHT.get().descriptionId, "Creative Flight")
+        add("${YAIEffects.CREATIVE_FLIGHT.get().descriptionId}.description", "Allows user to fly as if in Creative Mode while in range of an active Flight Pylon.")
 
         for (sound in SoundProvider.TRANSLATIONS) {
             add(sound.key, sound.value)
         }
 
-        YAITags.FUEL_ROD_TRANSLATIONS.forEach { (tag, translation) ->
+        this.add(YAI.id(PulseDetonationGeneratorBlockEntity.ID).toLanguageKey("death.attack"), "%1\$s tried to hug their Pulse Detonation Generator")
+        this.add(YAI.id(PulseDetonationGeneratorBlockEntity.ID).toLanguageKey("death.attack") + ".player", "%1\$s hoped their Pulse Detonation Generator would protect them from %2\$s")
+
+        this.add(YAI.id(DemonCoreBlock.ID).toLanguageKey("death.attack"), "%1\$s fiddled with a Demon Core")
+        this.add(YAI.id(DemonCoreBlock.ID).toLanguageKey("death.attack") + ".player", "%1\$s thought the Demon Core would also vaporize %2\$s")
+
+
+        YAITags.TRANSLATIONS.forEach { (tag, translation) ->
             add(tag, translation)
         }
 

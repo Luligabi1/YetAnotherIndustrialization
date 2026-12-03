@@ -19,6 +19,7 @@ import me.luligabi.yet_another_industrialization.common.block.machine.flight_pyl
 import me.luligabi.yet_another_industrialization.common.block.machine.generator.multiblock.pdg.chamber.DetonationChamberCasingBlockEntity
 import me.luligabi.yet_another_industrialization.common.block.machine.large_storage_unit.ChargingSlot
 import me.luligabi.yet_another_industrialization.common.block.machine.large_storage_unit.LargeStorageUnitGui
+import me.luligabi.yet_another_industrialization.common.block.machine.nuclear_rod_irradiator.NuclearHatchGridGui
 import me.luligabi.yet_another_industrialization.common.block.machine.util.components.SuppliedShapeSelection
 import me.luligabi.yet_another_industrialization.common.block.machine.util.components.ToggleCheckbox
 import me.luligabi.yet_another_industrialization.common.item.YAIItems
@@ -41,6 +42,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent
 import net.neoforged.neoforge.client.event.InputEvent
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
 import net.neoforged.neoforge.common.NeoForge
 import net.swedz.tesseract.config.ConfigManager
 import net.swedz.tesseract.neoforge.config.ModConfigFileAccess
@@ -68,6 +70,7 @@ class YAIClient(modEventBus: IEventBus, container: ModContainer) {
         GuiComponentsClient.register(ChargingSlot.TYPE, ::ChargingSlotClient)
         GuiComponentsClient.register(SuppliedShapeSelection.TYPE, ::SuppliedShapeSelectionClient)
         GuiComponentsClient.register(ColorizerGui.TYPE, ::ColorizerGuiClient)
+        GuiComponentsClient.register(NuclearHatchGridGui.TYPE, ::NuclearHatchGridGuiClient)
         GuiComponentsClient.register(ToggleCheckbox.TYPE, ::ToggleCheckboxClient)
 
         YAIKeybinds.init(modEventBus)
@@ -110,6 +113,11 @@ class YAIClient(modEventBus: IEventBus, container: ModContainer) {
 
             BlockEntityRenderers.register(blockEntity.type, renderer)
         }
+    }
+
+    @SubscribeEvent
+    private fun registerGuiLayers(event: RegisterGuiLayersEvent) {
+        event.registerAboveAll(YAI.id("screen_flash"), ScreenFlash)
     }
 
     @SubscribeEvent

@@ -5,7 +5,6 @@ import me.luligabi.yet_another_industrialization.common.YAI
 import me.luligabi.yet_another_industrialization.common.item.food.AISlopItem
 import me.luligabi.yet_another_industrialization.common.item.food.CachacaItem
 import me.luligabi.yet_another_industrialization.common.item.food.UltradenseMetalBallBurgerItem
-import me.luligabi.yet_another_industrialization.common.item.misc.DemonCoreItem
 import me.luligabi.yet_another_industrialization.common.item.misc.YAIGuidebookItem
 import me.luligabi.yet_another_industrialization.common.item.tools.IndustrialistsGogglesItem
 import me.luligabi.yet_another_industrialization.common.item.tools.MachineDiagnoserItem
@@ -77,10 +76,6 @@ object YAIItems {
 
     val TEMPPROOF_AIR_INTAKE = create("tempproof_air_intake", "Tempproof Air Intake", ::Item, YAICreativeTab.Order.MINOR_ITEMS)
         .withProperties({ it.stacksTo(1) })
-        .withModelBuilder(CommonModelBuilders::generated)
-        .register()
-
-    val DEMON_CORE = create("demon_core", "Demon Core", ::DemonCoreItem, YAICreativeTab.Order.MINOR_ITEMS)
         .withModelBuilder(CommonModelBuilders::generated)
         .register()
 

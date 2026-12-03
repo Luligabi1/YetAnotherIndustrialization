@@ -5,7 +5,6 @@ import aztech.modern_industrialization.machines.multiblocks.HatchTypes
 import aztech.modern_industrialization.machines.multiblocks.ShapeTemplate
 import aztech.modern_industrialization.machines.multiblocks.SimpleMember
 import net.minecraft.world.level.block.Blocks
-import net.minecraft.world.level.block.state.BlockState
 import net.neoforged.neoforge.common.Tags
 
 interface YAIMultiblockHelper {
@@ -21,12 +20,7 @@ interface YAIMultiblockHelper {
                 )
                 .build()
 
-        val GLASS_MEMBER = object : SimpleMember {
-
-            override fun matchesState(state: BlockState) = state.`is`(Tags.Blocks.GLASS_BLOCKS)
-
-            override fun getPreviewState() = Blocks.GLASS.defaultBlockState()
-        }
+        val GLASS_MEMBER = SimpleMember.forBlockTag({ Blocks.GLASS }, Tags.Blocks.GLASS_BLOCKS)
 
     }
 

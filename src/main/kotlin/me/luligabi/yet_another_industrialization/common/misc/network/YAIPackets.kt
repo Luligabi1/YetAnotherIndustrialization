@@ -21,6 +21,8 @@ object YAIPackets {
 
         create("toggle_colorizer_option", ToggleColorizerOptionPacket::class.java, ToggleColorizerOptionPacket.STREAM_CODEC)
 
+        create("screen_flash", ScreenFlashPacket::class.java, ScreenFlashPacket.STREAM_CODEC)
+
         REGISTRY.registerAll(event)
     }
 
