@@ -3,7 +3,6 @@ package me.luligabi.yet_another_industrialization.common.block.machine.item_char
 import aztech.modern_industrialization.MICapabilities
 import aztech.modern_industrialization.api.energy.CableTierHolder
 import aztech.modern_industrialization.api.energy.EnergyApi
-import aztech.modern_industrialization.api.energy.MIEnergyStorage
 import aztech.modern_industrialization.api.machine.holder.EnergyComponentHolder
 import aztech.modern_industrialization.inventory.ConfigurableItemStack
 import aztech.modern_industrialization.inventory.SlotPositions
@@ -19,6 +18,7 @@ import aztech.modern_industrialization.machines.models.MachineModelClientData
 import aztech.modern_industrialization.thirdparty.fabrictransfer.api.item.ItemVariant
 import aztech.modern_industrialization.thirdparty.fabrictransfer.api.transaction.Transaction
 import aztech.modern_industrialization.util.Tickable
+import dev.technici4n.grandpower.api.EnergyStorageUtil
 import dev.technici4n.grandpower.api.ILongEnergyStorage
 import me.luligabi.yet_another_industrialization.common.YAI
 import me.luligabi.yet_another_industrialization.common.util.setContent
@@ -98,7 +98,7 @@ class ItemChargerBlockEntity(
 
         val cStack = inventory.inventory.itemStacks.getOrNull(0)
         val stack = cStack?.toStack()
-        val inputStorage = stack?.getCapability(MIEnergyStorage.ITEM)
+        val inputStorage = stack?.getCapability(EnergyApi.ITEM)
         if (inputStorage != null && (inputStorage.amount == inputStorage.capacity)) {
             Transaction.openRoot().use { tx ->
                 val input = inventory.itemInputs[0]
@@ -126,10 +126,8 @@ class ItemChargerBlockEntity(
         if (cStack.isEmpty) return false
 
         val stack = cStack.toStack()
-        val capability = stack.getCapability(MIEnergyStorage.ITEM) ?: return false
-        if (extractable.extract(cableTier.maxTransfer, true) > 0 && capability.receive(cableTier.maxTransfer, true) > 0) {
-            extractable.extract(cableTier.maxTransfer, false)
-            capability.receive(cableTier.maxTransfer, false)
+        val capability = stack.getCapability(EnergyApi.ITEM) ?: return false
+        if (EnergyStorageUtil.move(extractable, capability, cableTier.maxTransfer) > 0) {
             cStack.setContent(stack)
             return true
         }
@@ -170,7 +168,7 @@ class ItemChargerBlockEntity(
     private fun getInputEnergyStorage(): ILongEnergyStorage? {
         val item = inventory.inventory.itemStacks.getOrNull(0) ?: return null
         if (item.isEmpty) return null
-        return item.toStack().getCapability(MIEnergyStorage.ITEM)
+        return item.toStack().getCapability(EnergyApi.ITEM)
     }
 
 }
